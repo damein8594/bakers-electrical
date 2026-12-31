@@ -1,114 +1,108 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import ServiceCard from "../components/ServiceCard";
+import ServiceList from "../components/ServiceList";
 import CTA from "../components/CTA";
-import { services, reasons } from "../data/services";
+import { reasons } from "../data/services";
 import logo from "../assets/baker-logo.jpeg";
 
 export default function Home() {
   return (
     <main>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="bg-grid absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,193,7,0.12),transparent_55%)]" />
-
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:px-6 sm:py-20 lg:grid-cols-2 lg:py-28">
-          <div>
-            <span className="inline-block rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-widest text-brand sm:text-xs">
-              Homeowners &amp; Landlords
-            </span>
-            <h1 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[0.95] text-silver sm:text-6xl lg:text-7xl">
-              A reliable service{" "}
-              <span className="text-brand">you can trust</span>
+      <section className="border-b border-line">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-widest text-brand">
+              Homeowners and landlords
+            </p>
+            <h1 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.92] text-silver sm:text-7xl">
+              A reliable service you can trust
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
-              At Bakers Electrical &amp; Property Maintenance, we understand the
-              importance of keeping your home or property safe, functional and
-              well maintained.
-            </p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed sm:text-base">
-              A dependable, professional service built on quality workmanship,
-              attention to detail and a straightforward approach to every job.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <div className="mt-6 max-w-xl space-y-4">
+              <p className="text-lg text-silver">
+                At Bakers Electrical &amp; Property Maintenance, we understand
+                the importance of keeping your home or property safe, functional
+                and well maintained.
+              </p>
+              <p>
+                We provide a dependable, professional service for homeowners and
+                landlords, taking pride in quality workmanship, attention to
+                detail and a straightforward approach to every job.
+              </p>
+            </div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-3 font-semibold text-black transition-colors hover:bg-brand-dark"
+                className="bg-brand px-5 py-3 text-center font-mono text-xs font-medium uppercase tracking-widest text-black hover:bg-white"
               >
-                Get in touch <ArrowRight size={18} />
+                Contact us
               </Link>
               <Link
                 to="/services"
-                className="rounded-md border border-line px-6 py-3 text-center font-semibold text-silver transition-colors hover:border-brand hover:text-brand"
+                className="border border-line px-5 py-3 text-center font-mono text-xs font-medium uppercase tracking-widest text-silver hover:border-brand hover:text-brand"
               >
-                Our services
+                What we do
               </Link>
             </div>
           </div>
 
-          <div className="relative mx-auto hidden w-full max-w-md sm:block">
-            <div className="absolute -inset-4 rounded-3xl bg-brand/10 blur-2xl" />
+          <div className="hidden lg:col-span-5 lg:block">
             <img
               src={logo}
               alt="Bakers Electrical & Property Maintenance"
-              className="relative w-full rounded-3xl border border-line"
+              className="w-full mix-blend-lighten"
             />
           </div>
         </div>
       </section>
 
       {/* Services */}
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-20">
-        <div className="mb-8 max-w-2xl sm:mb-12">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand sm:text-sm">
-            What we do
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold uppercase text-silver sm:text-5xl">
-            Our services
-          </h2>
+      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-brand">
+              Services
+            </p>
+            <h2 className="mt-2 font-display text-4xl font-extrabold uppercase text-silver sm:text-5xl">
+              What we do
+            </h2>
+          </div>
+          <Link
+            to="/services"
+            className="hidden font-mono text-xs uppercase tracking-widest text-silver hover:text-brand sm:block"
+          >
+            All services &rarr;
+          </Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-          {services.map((s) => (
-            <ServiceCard key={s.title} {...s} />
-          ))}
-        </div>
+        <ServiceList />
       </section>
 
       {/* Why choose us */}
-      <section className="border-y border-line bg-surface/40">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-6 sm:py-20 lg:grid-cols-3 lg:gap-12">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand sm:text-sm">
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16 lg:grid lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-widest text-brand">
               Why Bakers
             </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold uppercase text-silver sm:text-5xl">
+            <h2 className="mt-2 font-display text-4xl font-extrabold uppercase leading-none text-silver sm:text-5xl">
               Why choose us?
             </h2>
-            <p className="mt-4 text-sm leading-relaxed sm:text-base">
-              We treat every property with respect and deliver a service you can
-              feel confident in.
-            </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:col-span-2">
-            {reasons.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="flex gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                  <Icon size={20} />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-silver">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed">{description}</p>
-                </div>
+
+          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8 lg:mt-0">
+            {reasons.map((r) => (
+              <div key={r.title}>
+                <div className="mb-4 h-0.5 w-8 bg-brand" />
+                <h3 className="font-display text-2xl font-bold uppercase leading-none text-silver">
+                  {r.title}
+                </h3>
+                <p className="mt-2">{r.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <div className="pt-12 sm:pt-20">
-        <CTA />
-      </div>
+      <CTA />
     </main>
   );
 }
